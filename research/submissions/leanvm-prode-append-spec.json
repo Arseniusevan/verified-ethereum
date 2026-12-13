@@ -1,0 +1,50 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Candidate selection, novelty checks, Lean proof and submission record prepared by Muse Spark (Meta AI) via Muse, following the onlyjepe/ethpq-agent-guide small-spec-lemma method (verified-ethereum track). Route actually used: read-only review of the pinned upstream definitions and dated novelty searches; no local Lean run (sandbox memory too small), hosted preflight CI is the gate. PR opened by the GitHub account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x535Adc434e384Ddc787f0180612ec21210850f20"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, the theorem conjoins six clauses about prodE, the pinned verifier's left-to-right product from 1 ('The product from 1, left to right, as the GKR step takes a child's', formal/Statement/Verifier/Multilinear.lean): (1) prodE [] = 1; (2) prodE [a] = a; (3) prodE (head :: tail) = head * prodE tail; (4) prodE (left ++ right) = prodE left * prodE right; (5) prodE (values ++ [a]) = prodE values * a; (6) prodE (List.replicate n a) = a ^ n. Clauses (3) and (4) say the foldl-from-1 definition composes exactly like the mathematical product over consecutive tranches, which is how the GKR step consumes child products; (6) identifies a constant tranche with a power.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-prode-append-spec.json",
+    "kind": "formal",
+    "reproduce": "Static bundle check with pnp tools pinned at protocol.commit 4990e5ece1aba32062c71b1264b27c75ac70ccbf (.open-math/open.json): pnp check research/submissions/leanvm-prode-append-spec.json. Hosted preflight CI on the PR runs the 6 checkers including Lean 4.36.0 against the 8-library Policy v7 set. Local Lean check was not run in the authoring sandbox (memory limit); see limitations."
+  },
+  "kind": "lemma",
+  "limitations": "Product algebra only: this specifies prodE itself (empty, singleton, cons, append, snoc, replicate) over the pinned definition. It does not prove that any GKR call site passes the correct child list, nor anything about the sumcheck rounds that consume these products. Local Lean verification was not run in the authoring sandbox (about 150 MiB free memory; Lean 4.36.0 plus the 8-library Policy v7 set does not fit), so the hosted preflight CI is the verification gate and fixes iterate on the same PR.",
+  "novelty": "Candidate review dated 2026-12-14 (Asia/Jakarta). GitHub code search requires sign-in in the authoring environment, so its default-branch scope was reproduced by full-text search of MuncleUscles/verified-ethereum main at b6c56cdde012ed10954108bdf3d94da7f479f575 (README.md, AGENTS.md, CONTRIBUTING.md, LICENSE, .open-math/, .github/): 0 occurrences of prodE, case-insensitively. The research branch carries 551 submission records; no slug mentions prodE. Open PRs checked the same day: none specifies prodE; the closest is #1427, the additive sumE append-split spec, a different function and operation. The pinned upstream defines prodE at formal/Statement/Verifier/Multilinear.lean line 66 with the GKR child-product docstring. This is dated search evidence, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean#L64-L66",
+      "relationship": "Pinned upstream definition of prodE and its docstring ('The product from 1, left to right, as the GKR step takes a child's'). The artifact uses this definition directly and formalizes its empty/singleton/cons/append/snoc/replicate algebra."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/verified-ethereum/pull/1427",
+      "relationship": "Closest related work, open at authoring time (2026-12-14): the additive counterpart spec for sumE (empty sum, singleton, append splits). Different verifier function and operation; this submission is the multiplicative GKR child-product spec for prodE, including the replicate-as-power clause."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Candidate facts gathered 2026-12-14 (Asia/Jakarta) following the onlyjepe/ethpq-agent-guide method: prodE is defined in the pinned leanVM at b813e6792f81be77b6b6bef8baae539a0426fe48, formal/Statement/Verifier/Multilinear.lean line 66, documented as the product from 1, left to right, as the GKR step takes a child's. Default-branch full-text search of MuncleUscles/verified-ethereum main (b6c56cdde012ed10954108bdf3d94da7f479f575) returned 0 occurrences of prodE; no research-branch submission slug mentions prodE; no open PR specifies prodE. Dated search evidence only; exhaustive novelty is not claimed. Proof drafted by Muse Spark via Muse; local Lean check not run (sandbox memory limit), hosted preflight CI is the gate.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies prodE with its GKR child-product docstring in formal/Statement/Verifier/Multilinear.lean lines 64-66.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Multilinear.lean#L64-L66",
+        "relationship": "The theorem uses the pinned prodE definition directly. It formalizes the empty and singleton products, cons peel, append split over consecutive tranches, snoc, and replicate-as-power.",
+        "title": "Pinned leanVM verifier prodE definition and GKR child-product docstring"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM verifier conformance: prodE left-to-right product append/cons/replicate specification.",
+  "schema_version": 3,
+  "title": "leanVM prodE is the left-to-right product from 1: cons peels, append splits, replicate is a power"
+}
